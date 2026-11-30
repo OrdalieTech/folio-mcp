@@ -1,18 +1,20 @@
-# Folio MCP
+# Folio
 
-Public skill, plugin manifest and registry metadata for the [Folio](https://folio.ordalie.com) remote MCP server, published by Ordalie.
+Look up 35M+ companies from official public registries directly in your AI agent: legal identity, directors and corporate officers, beneficial owners, group ownership graphs, financial filings, sector benchmarks, French real estate, and multi-regime sanctions screening, backed by verifiable official source evidence.
 
-The MCP endpoint is a remote Streamable HTTP server:
+Published by [Ordalie](https://ordalie.com) at [folio.ordalie.com](https://folio.ordalie.com).
+
+## Remote MCP server (zero login)
+
+Connect directly to the Streamable HTTP endpoint with no API key required:
 
 ```text
 https://folio.ordalie.com/mcp
 ```
 
-Anonymous access is enough for lookups against Folio's local registers. Pass `Authorization: Bearer <FOLIO_API_KEY>` only if you need a live upstream refresh.
+Anonymous access queries Folio's local official registry index directly. Pass `Authorization: Bearer <FOLIO_API_KEY>` only when you need live upstream register refreshes or extended quotas.
 
-This repository does not contain the Folio server source.
-
-## Connect
+### Connect
 
 Claude Code:
 
@@ -20,7 +22,15 @@ Claude Code:
 claude mcp add --transport http folio https://folio.ordalie.com/mcp
 ```
 
-Cursor, Codex, Windsurf, OpenClaw, Orb and other MCP clients: add a Streamable HTTP server at `https://folio.ordalie.com/mcp`. Onboarding snippets also live at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
+Cursor, Codex, Windsurf, OpenClaw, Orb, and other MCP clients: add a Streamable HTTP server at `https://folio.ordalie.com/mcp`. Full setup snippets are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
+
+## Tools
+
+- `search_entities`: Search companies, French persons, or French properties across official registers with structured filters.
+- `get_entity`: Retrieve a company dossier (identity, financials, directors, beneficial owners, alerts, and official sources) as compact Markdown or JSON.
+- `get_entity_graph`: Trace corporate ownership, control, subsidiaries, and officer links.
+- `screen_sanctions`: Screen names against 6 official sanctions regimes (FR DG Tresor, EU, UN, US OFAC, UK FCDO, CH SECO).
+- `get_sector_benchmarks`: Fetch French NAF sector P10 to P90 turnover, EBITDA, EBIT, and net margin percentiles.
 
 ## Agent skill
 
@@ -28,23 +38,23 @@ Cursor, Codex, Windsurf, OpenClaw, Orb and other MCP clients: add a Streamable H
 npx skills add OrdalieTech/folio-mcp
 ```
 
-The skill is in `skills/folio/SKILL.md`.
+The portable skill lives in `skills/folio/SKILL.md`.
 
 ## Markdown dossiers
 
 ```bash
-curl -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
-curl https://folio.ordalie.com/company/FR/775670417.md
+curl -L -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417-lvmh-moet-hennessy-louis-vuitton
+curl -L https://folio.ordalie.com/company/FR/775670417-lvmh-moet-hennessy-louis-vuitton.md
 ```
 
 ## Official MCP Registry
 
-The listing name is `io.github.OrdalieTech/folio`. Publishing is done by the GitHub Actions workflow in this repository, via OIDC, when a `v*` tag is pushed.
+Listed as `io.github.OrdalieTech/folio` via the GitHub Actions OIDC workflow in this repository.
 
 ## Links
 
 - Product: https://folio.ordalie.com
-- MCP: https://folio.ordalie.com/mcp
-- Onboarding: https://folio.ordalie.com/agents
-- OpenAPI: https://folio.ordalie.com/openapi.json
+- MCP endpoint: https://folio.ordalie.com/mcp
+- Agent onboarding: https://folio.ordalie.com/agents
+- OpenAPI 3.1: https://folio.ordalie.com/openapi.json
 - llms.txt: https://folio.ordalie.com/llms.txt
