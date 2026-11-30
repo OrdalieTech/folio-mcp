@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "folio",
+  "version": "1.0.0",
+  "description": "Look up companies, directors, ownership, sanctions and sector financials via Folio.",
+  "author": {
+    "name": "Ordalie",
+    "url": "https://ordalie.com"
+  },
+  "homepage": "https://folio.ordalie.com/agents",
+  "repository": "https://github.com/OrdalieTech/folio-mcp",
+  "keywords": ["mcp", "companies", "kyc", "sanctions", "registers"]
+}
