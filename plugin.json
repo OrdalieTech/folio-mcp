@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "Folio",
-  "version": "1.0.0",
-  "description": "Search 35M+ official companies across Europe and North America: corporate registries, directors, beneficial owners, sanctions screening, financial statements, sector benchmarks, and official source evidence.",
+  "version": "1.1.0",
+  "description": "Zero-auth intelligence across 76.5M+ official companies in 24 countries: corporate registries, directors, ownership graphs, 6 sanctions regimes, financial benchmarks, French real estate (DVF + Filosofi), and official source evidence.",
   "author": {
     "name": "Ordalie",
     "url": "https://ordalie.com"
   },
   "homepage": "https://folio.ordalie.com",
   "repository": "https://github.com/OrdalieTech/folio-mcp",
-  "keywords": ["mcp", "companies", "kyc", "sanctions", "registers", "due-diligence", "legal-entities"]
+  "keywords": ["mcp", "companies", "kyc", "kyb", "sanctions", "registers", "due-diligence", "real-estate", "dvf", "legal-entities"]
 }

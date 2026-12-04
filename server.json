@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.OrdalieTech/folio",
   "title": "Folio",
-  "description": "Official company registers, directors, ownership graphs, sanctions and sector data.",
-  "version": "1.0.0",
+  "description": "Zero-auth MCP server for 76.5M+ companies across 24 countries, sanctions, graphs & DVF.",
+  "version": "1.1.0",
   "websiteUrl": "https://folio.ordalie.com",
   "repository": {
     "url": "https://github.com/OrdalieTech/folio-mcp",
