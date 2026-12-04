@@ -70,3 +70,6 @@ Listed as `io.github.OrdalieTech/folio` via the GitHub Actions OIDC workflow in 
 - A2A Agent Card: https://folio.ordalie.com/.well-known/agent-card.json
 - OpenAPI 3.1: https://folio.ordalie.com/openapi.json
 - llms.txt: https://folio.ordalie.com/llms.txt
+
+- Privacy policy: https://folio.ordalie.com/privacy
+- Brand icon: https://folio.ordalie.com/icon-512.png
