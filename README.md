@@ -1,6 +1,6 @@
-# Folio
+# Folio by Ordalie
 
-Look up **76.5M+ official legal entities across 24 countries** directly in your AI agent: corporate identity, directors and corporate officers, beneficial owners, group ownership graphs, financial statements, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + Géorisques), collective agreements (DILA ACCO), regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), and 6-regime sanctions screening — backed by verifiable official publisher provenance.
+Look up **80M+ official legal entities across 26 countries** directly in your AI agent: corporate identity, active and former directors, beneficial owners (UBOs), group ownership graphs, financial statements, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + Géorisques), collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official PEP registers, and 6-regime sanctions screening, backed by verifiable official publisher provenance.
 
 Published by [Ordalie](https://ordalie.com) at [folio.ordalie.com](https://folio.ordalie.com).
 
@@ -12,10 +12,11 @@ Connect directly to the Streamable HTTP endpoint with no API key required:
 https://folio.ordalie.com/mcp
 ```
 
-Anonymous access queries Folio's local official registry index directly. Pass `Authorization: Bearer <FOLIO_API_KEY>` only when you need live upstream register refreshes or extended quotas.
+Anonymous access is read-only and requires no account or API key within reasonable fair-use limits. Pass `Authorization: Bearer <FOLIO_API_KEY>` only when you need extended quotas.
 
 ### One-click install
 
+- **Claude**: [Connect Folio by Ordalie in Claude](https://claude.ai/directory/connectors/ordalie-folio) (published in the official Claude Connectors Directory)
 - **Cursor**: [Install Folio in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=folio&config=eyJ1cmwiOiJodHRwczovL2ZvbGlvLm9yZGFsaWUuY29tL21jcCJ9)
 - **VS Code**: [Install Folio in VS Code](vscode:mcp/install?%7B%22name%22%3A%22folio%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffolio.ordalie.com%2Fmcp%22%7D)
 - **Claude Code**:
@@ -24,12 +25,18 @@ Anonymous access queries Folio's local official registry index directly. Pass `A
 claude mcp add --transport http folio https://folio.ordalie.com/mcp
 ```
 
-Cursor, Codex, Windsurf, Cline, OpenClaw, Orb, and other MCP clients: add a Streamable HTTP server at `https://folio.ordalie.com/mcp`. Full setup snippets are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
+- **Agent Skills (`skills.sh` / Claude Code / Codex / Cursor / OpenCode)**:
+
+```bash
+npx skills add OrdalieTech/folio-mcp
+```
+
+Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP (`curl` / `fetch`) are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
 
 ## Tools (6 read-only tools)
 
-- `search_entities`: Search companies, French persons, or French properties across 24 countries with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
-- `get_entity`: Retrieve a canonical entity dossier (identity, financials, directors, beneficial owners, collective agreements, regulatory sanctions, alerts, and official sources) as compact 2–4 KB Markdown or JSON.
+- `search_entities`: Search companies, French persons, or French properties across 26 countries with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
+- `get_entity`: Retrieve a canonical entity dossier (identity, financials, active & former directors, beneficial owners, ESG/Egapro/BEGES, collective agreements, regulatory sanctions, ICIJ/PEP references, and official sources) as compact 2 to 4 KB Markdown or JSON.
 - `get_entity_graph`: Trace corporate ownership, control, subsidiaries, and shared-officer links.
 - `screen_sanctions`: Screen names against 6 official sanctions regimes (FR DG Trésor, EU, UN, US OFAC, UK FCDO, CH SECO).
 - `get_sector_benchmarks`: Fetch French NAF sector P10 to P90 turnover, EBITDA, EBIT, and net margin percentiles across 670 sectors.
@@ -42,34 +49,27 @@ Cursor, Codex, Windsurf, Cline, OpenClaw, Orb, and other MCP clients: add a Stre
 - `b2b_market_sourcing`: Multi-criteria B2B company screening and benchmarking workflow.
 - `commune_real_estate_brief`: Local French real-estate pricing and socio-economic brief.
 
-## Agent skill
+## Agent skills
+
+This repository ships 5 composable agent skills under `skills/`:
+
+- `skills/folio/SKILL.md`: General Folio MCP & direct Markdown usage across 26 countries.
+- `skills/folio-due-diligence/SKILL.md`: End-to-end KYB / KYC / M&A corporate due diligence playbook.
+- `skills/folio-b2b-screening/SKILL.md`: Multi-criteria French & European B2B target screening.
+- `skills/folio-sanctions-pep/SKILL.md`: Sanctions, enforcement, ICIJ Offshore Leaks, and PEP compliance checks.
+- `skills/folio-french-real-estate/SKILL.md`: French municipal DVF pricing, Filosofi affordability, and corporate land portfolios.
+
+## Direct Markdown (no MCP required)
+
+Every company, real-estate, and benchmark page also supports zero-auth Markdown via `Accept: text/markdown` or `.md`:
 
 ```bash
-npx skills add OrdalieTech/folio-mcp
+curl -sL -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
 ```
 
-The portable skill lives in `skills/folio/SKILL.md`.
+## Coverage & legal
 
-## Markdown dossiers & content negotiation
-
-```bash
-curl -L -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
-curl -L https://folio.ordalie.com/company/FR/775670417-lvmh-moet-hennessy-louis-vuitton.md
-curl -L https://folio.ordalie.com/real-estate/FR/33063-bordeaux.md
-```
-
-## Official MCP Registry & Discovery
-
-Listed as `io.github.OrdalieTech/folio` via the GitHub Actions OIDC workflow in this repository.
-
-- Product: https://folio.ordalie.com
-- MCP endpoint: https://folio.ordalie.com/mcp
-- Agent onboarding: https://folio.ordalie.com/agents
-- MCP server card: https://folio.ordalie.com/.well-known/mcp/server-card.json
-- Official MCP Registry manifest: https://folio.ordalie.com/.well-known/mcp/server.json
-- A2A Agent Card: https://folio.ordalie.com/.well-known/agent-card.json
-- OpenAPI 3.1: https://folio.ordalie.com/openapi.json
-- llms.txt: https://folio.ordalie.com/llms.txt
-
-- Privacy policy: https://folio.ordalie.com/privacy
-- Brand icon: https://folio.ordalie.com/icon-512.png
+- **26 countries**: FR, GB, US, DE, BE, CH, ES, LU, NO, FI, IE, EE, LT, RO, SE, DK, CZ, NL, IT, PL, SK, AU, JP, CA, SG, plus global GLEIF LEI and 6 sanctions regimes.
+- **Privacy Policy**: [folio.ordalie.com/privacy](https://folio.ordalie.com/privacy)
+- **Terms of Service**: [folio.ordalie.com/terms](https://folio.ordalie.com/terms)
+- **Documentation**: [folio.ordalie.com/agents](https://folio.ordalie.com/agents)
