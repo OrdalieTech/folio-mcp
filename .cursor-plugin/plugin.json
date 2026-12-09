@@ -1,0 +1,23 @@
+{
+  "name": "folio",
+  "version": "1.1.2",
+  "description": "Free official company, director, beneficial-owner, ownership-graph, sanctions, financial-benchmark, and French real-estate intelligence across 80M+ entities in 26 countries.",
+  "author": {
+    "name": "Ordalie",
+    "email": "support@ordalie.com",
+    "url": "https://ordalie.com"
+  },
+  "homepage": "https://folio.ordalie.com",
+  "repository": "https://github.com/OrdalieTech/folio-mcp",
+  "license": "MIT",
+  "keywords": [
+    "folio",
+    "ordalie",
+    "kyc",
+    "kyb",
+    "companies",
+    "sanctions",
+    "due-diligence",
+    "real-estate"
+  ]
+}
