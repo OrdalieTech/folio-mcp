@@ -67,6 +67,13 @@ Every company, real-estate, and benchmark page also supports zero-auth Markdown 
 curl -sL -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
 ```
 
+## Official registries & inspector
+
+- **Official MCP Registry**: [`com.ordalie.folio/folio`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.ordalie.folio) · `io.github.OrdalieTech/folio`
+- **Glama MCP Connector** (browse tools, quality score, and test online in [MCP Inspector](https://glama.ai/mcp/inspector)):
+
+[![Folio by Ordalie MCP connector](https://glama.ai/mcp/connectors/io.github.OrdalieTech/folio/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.OrdalieTech/folio)
+
 ## Coverage & legal
 
 - **26 countries**: FR, GB, US, DE, BE, CH, ES, LU, NO, FI, IE, EE, LT, RO, SE, DK, CZ, NL, IT, PL, SK, AU, JP, CA, SG, plus global GLEIF LEI and 6 sanctions regimes.
