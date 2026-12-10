@@ -17,6 +17,7 @@ Anonymous access is read-only and requires no account or API key within reasonab
 ### One-click install
 
 - **Claude**: [Connect Folio by Ordalie in Claude](https://claude.ai/directory/connectors/ordalie-folio) (published in the official Claude Connectors Directory)
+- **ChatGPT**: [Install Folio by Ordalie in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14ffd47b448191aaff6ed52bbf6eaa) (published in the official OpenAI ChatGPT Directory)
 - **Cursor**: [Install Folio in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=folio&config=eyJ1cmwiOiJodHRwczovL2ZvbGlvLm9yZGFsaWUuY29tL21jcCJ9)
 - **VS Code**: [Install Folio in VS Code](vscode:mcp/install?%7B%22name%22%3A%22folio%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffolio.ordalie.com%2Fmcp%22%7D)
 - **Claude Code**:
