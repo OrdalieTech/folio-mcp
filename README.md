@@ -1,6 +1,6 @@
 # Folio by Ordalie
 
-Look up **80M+ official legal entities across 26 countries** directly in your AI agent: corporate identity, active and former directors, beneficial owners (UBOs), group ownership graphs, financial statements, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + Géorisques), collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official PEP registers, and 6-regime sanctions screening, backed by verifiable official publisher provenance.
+Look up **80M+ official legal entities across 28 national registries (24 instant-search + 4 on-demand) and global GLEIF LEI (200+ countries)** directly in your AI agent: unified canonical corporate identity, active and former directors, beneficial owners (UBOs), group ownership graphs, financial statements, US SEC EDGAR daily material filings & Form D / IAPD, EU ESMA financial licenses & sanctions (30 EEA countries), US FDA enforcement recalls, EU TED & FR BOAMP/DECP public procurement, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + Géorisques), 203k FR/EP patents, collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), French regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official multi-country PEP registers, and **8-regime sanctions & cross-debarment screening** (including Canada SEMA and World Bank Cross-Debarment), backed by verifiable official publisher provenance.
 
 Published by [Ordalie](https://ordalie.com) at [folio.ordalie.com](https://folio.ordalie.com).
 
@@ -35,17 +35,17 @@ Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP (`curl` / 
 
 ## Tools (6 read-only tools)
 
-- `search_entities`: Search companies, French persons, or French properties across 26 countries with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
-- `get_entity`: Retrieve a canonical entity dossier (identity, financials, active & former directors, beneficial owners, ESG/Egapro/BEGES, collective agreements, regulatory sanctions, ICIJ/PEP references, and official sources) as compact 2 to 4 KB Markdown or JSON.
+- `search_entities`: Search companies, French persons, or French properties across 28 national registries (24 instant-search: AU, BE, BR, CA, CH, CZ, DE, EE, ES, FI, FR, GB, IE, IL, JP, LT, LU, LV, NO, PL, RO, SE, SG, US; plus 4 on-demand: DK, IT, NL, SK) and global GLEIF LEI, with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
+- `get_entity`: Retrieve a unified canonical entity dossier (identity, financials, active & former directors, beneficial owners, EU ESMA authorizations/sanctions, US SEC EDGAR/Form D/FDA recalls, EU TED & FR BOAMP procurement, patents, ESG/Egapro/BEGES, collective agreements, regulatory sanctions, ICIJ/PEP references, and official sources) as compact 2 to 4 KB Markdown or JSON.
 - `get_entity_graph`: Trace corporate ownership, control, subsidiaries, and shared-officer links.
-- `screen_sanctions`: Screen names against 6 official sanctions regimes (FR DG Trésor, EU, UN, US OFAC, UK FCDO, CH SECO).
+- `screen_sanctions`: Screen names against 8 official sanctions & cross-debarment regimes (FR DG Trésor, EU, UN, US OFAC, UK FCDO, CH SECO, Canada SEMA, and World Bank Cross-Debarment).
 - `get_sector_benchmarks`: Fetch French NAF sector P10 to P90 turnover, EBITDA, EBIT, and net margin percentiles across 670 sectors.
 - `get_commune_real_estate`: Fetch official French DVF median prices per m² (apartments, houses, commercial premises) and INSEE Filosofi 2023 median income, poverty rate, and affordability ratio for 35,000+ communes.
 
 ## Prompts (4 built-in workflows)
 
 - `company_due_diligence`: Structured KYC/KYB brief combining registry, ownership graph, financials, and sanctions.
-- `sanctions_screening`: 6-regime sanctions check with identity cross-verification.
+- `sanctions_screening`: 8-regime sanctions & cross-debarment check with identity cross-verification.
 - `b2b_market_sourcing`: Multi-criteria B2B company screening and benchmarking workflow.
 - `commune_real_estate_brief`: Local French real-estate pricing and socio-economic brief.
 
