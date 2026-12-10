@@ -1,13 +1,14 @@
 {
-  "name": "folio",
+  "name": "ordalie-folio",
   "version": "1.1.2",
-  "description": "Free official company, director, beneficial-owner, ownership-graph, sanctions, financial-benchmark, and French real-estate intelligence across 80M+ entities in 26 countries.",
+  "description": "Free official company, director, beneficial-owner, ownership-graph, sanctions, financial-benchmark, and French real-estate intelligence across 80M+ entities in 28 national registries and global GLEIF LEI.",
   "author": {
     "name": "Ordalie",
     "email": "support@ordalie.com",
     "url": "https://ordalie.com"
   },
   "homepage": "https://folio.ordalie.com",
+  "privacyPolicyUrl": "https://folio.ordalie.com/privacy",
   "repository": "https://github.com/OrdalieTech/folio-mcp",
   "license": "MIT",
   "keywords": [
