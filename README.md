@@ -26,13 +26,9 @@ Anonymous access is read-only and requires no account or API key within reasonab
 claude mcp add --transport http folio https://folio.ordalie.com/mcp
 ```
 
-- **Agent Skills (`skills.sh` / Claude Code / Codex / Cursor / OpenCode)**:
+- **Agent Skills**: Browse and install all 5 skills via [skills.sh/OrdalieTech/folio-mcp](https://skills.sh/OrdalieTech/folio-mcp) (compatible with Claude Code, Codex, Cursor, and OpenCode).
 
-```bash
-npx skills add OrdalieTech/folio-mcp
-```
-
-Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP (`curl` / `fetch`) are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
+Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP access are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
 
 ## Tools (6 read-only tools)
 
@@ -62,10 +58,11 @@ This repository ships 5 composable agent skills under `skills/`:
 
 ## Direct Markdown (no MCP required)
 
-Every company, real-estate, and benchmark page also supports zero-auth Markdown via `Accept: text/markdown` or `.md`:
+Every company, real-estate, and benchmark page also supports zero-auth Markdown via `Accept: text/markdown` or the `.md` suffix:
 
-```bash
-curl -sL -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
+```http
+GET https://folio.ordalie.com/company/FR/775670417
+Accept: text/markdown
 ```
 
 ## Official registries & inspector
@@ -73,11 +70,11 @@ curl -sL -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/7756704
 - **Official MCP Registry**: [`com.ordalie.folio/folio`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.ordalie.folio) · `io.github.OrdalieTech/folio`
 - **Glama MCP Connector** (browse tools, quality score, and test online in [MCP Inspector](https://glama.ai/mcp/inspector)):
 
-[![Folio by Ordalie MCP connector](https://glama.ai/mcp/connectors/io.github.OrdalieTech/folio/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.OrdalieTech/folio)
+[![Folio by Ordalie MCP connector](https://glama.ai/mcp/connectors/com.ordalie.folio/folio/badges/score.svg)](https://glama.ai/mcp/connectors/com.ordalie.folio/folio)
 
 ## Coverage & legal
 
-- **26 countries**: FR, GB, US, DE, BE, CH, ES, LU, NO, FI, IE, EE, LT, RO, SE, DK, CZ, NL, IT, PL, SK, AU, JP, CA, SG, plus global GLEIF LEI and 6 sanctions regimes.
+- **28 national registries + global GLEIF LEI**: AU, BE, BR, CA, CH, CZ, DE, DK, EE, ES, FI, FR, GB, IE, IL, IT, JP, LT, LU, LV, NL, NO, PL, RO, SE, SG, SK, US, plus global GLEIF LEI (200+ countries) and 8 sanctions & cross-debarment regimes.
 - **Privacy Policy**: [folio.ordalie.com/privacy](https://folio.ordalie.com/privacy)
 - **Terms of Service**: [folio.ordalie.com/terms](https://folio.ordalie.com/terms)
 - **Documentation**: [folio.ordalie.com/agents](https://folio.ordalie.com/agents)
