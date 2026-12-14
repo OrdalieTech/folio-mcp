@@ -1,11 +1,11 @@
 ---
 name: folio
-description: Query 76.5M+ official companies across 24 countries, directors, ownership graphs, 6 sanctions regimes, financial benchmarks, and French real estate (DVF + Filosofi) using Folio by Ordalie (zero-auth Remote MCP and Markdown dossiers).
+description: Query 80M+ official companies across 28 national registries + global GLEIF LEI, directors, sourced control chains, 8 sanctions & cross-debarment regimes, financial benchmarks, indexed corporate filings, and French real estate (DVF + Filosofi + MAJIC + copropriétés) using Folio by Ordalie (zero-auth Remote MCP and Markdown dossiers).
 ---
 
 # Folio Legal-Entity Intelligence
 
-Use Folio (`https://folio.ordalie.com`) to run corporate due diligence, B2B market screening, ownership graph tracing, sanctions screening, financial benchmarking, and French real-estate analysis directly from official registers.
+Use Folio (`https://folio.ordalie.com`) to run corporate due diligence, B2B market screening, ownership and control-chain tracing, sanctions and portfolio screening, financial benchmarking, filing search, and French real-estate analysis directly from official public registers.
 
 ## Setup (Zero-Auth Remote MCP)
 
@@ -27,26 +27,26 @@ Or add to `mcp.json`:
 }
 ```
 
-No API key is required for local-register lookups. Pass `Authorization: Bearer <FOLIO_API_KEY>` if you need live upstream register refresh or higher quotas.
+`POST /mcp` is zero-auth for standard read-only lookups. Pass `Authorization: Bearer <FOLIO_API_KEY>` only when you need higher rate limits. Programmatic CSV/XLSX exports and watchlists live under `/v1/*` (require an `api-key` header); `/public/*` is browser-only.
 
 ## Direct Markdown Dossiers (No MCP Required)
 
-Fetch any company or French commune directly as compact 2–4 KB Markdown:
+Every company, real-estate, and benchmark page returns compact Markdown via `Accept: text/markdown` or a `.md` URL suffix:
 
-```bash
-curl -L -H "Accept: text/markdown" https://folio.ordalie.com/company/FR/775670417
-curl -L https://folio.ordalie.com/company/FR/775670417-lvmh-moet-hennessy-louis-vuitton.md
-curl -L https://folio.ordalie.com/real-estate/FR/33063-bordeaux.md
-```
+- `GET https://folio.ordalie.com/company/FR/775670417-lvmh-moet-hennessy-louis-vuitton.md`
+- `GET https://folio.ordalie.com/real-estate/FR/33063-bordeaux.md`
 
-## Available MCP Tools (6 tools)
+## Available MCP Tools (5 orthogonal tools)
 
-1. `search_entities`: Search companies, French persons, or French properties across 24 countries with deep B2B screening filters (`country_code`, `region`, `department`, `postal_code`, `activity_code`, `exclude_activity_code`, `legal_form_code`, `status`, `turnover_min/max`, `net_income_min/max`, `share_capital_min/max`, `turnover_growth_min/max`, `net_margin_min/max`, `enterprise_category`, `workforce_min`, `is_ess`, `is_mission`, `officer_age_min/max`, `has_corporate_officer`, `has`, `bodacc_event`).
-2. `get_entity`: Retrieve a canonical entity dossier (`format: "markdown"` by default for low token usage, or `"json"`). Supports `records` and `records_limit`.
-3. `get_entity_graph`: Explore 1-hop relationships (directors, beneficial owners, parent companies, subsidiaries).
-4. `screen_sanctions`: Screen any company or person name against 6 official sanctions regimes (FR DG Trésor, EU, UN, US OFAC SDN, UK FCDO, CH SECO).
-5. `get_sector_benchmarks`: Fetch French NAF/APE financial benchmark cohorts (P10 to P90 turnover, EBITDA, EBIT, net margin, equity ratios across 670 sectors).
-6. `get_commune_real_estate`: Fetch French DVF median prices per m² (apartments, houses, commercial premises) and INSEE Filosofi 2023 median income, poverty rate, and 50 m² affordability ratio across 35,000+ communes.
+1. **`search`**: Unified search across `kind="company" | "person" | "property" | "document"`:
+   - `kind="company"`: Search 80M+ entities across 28 national registries (`country_code`, `q`, `region`, `department`, `postal_code`, `activity_code`, `exclude_activity_code`, `legal_form_code`, `status`, `turnover_min/max`, `net_income_min/max`, `share_capital_min/max`, `turnover_growth_min/max`, `net_margin_min/max`, `enterprise_category`, `workforce_min`, `is_ess`, `is_mission`, `officer_age_min/max`, `has_corporate_officer`, `has`, `bodacc_event`, `page`/`per_page` or `limit`/`offset`).
+   - `kind="person"`: Search French natural-person corporate officers.
+   - `kind="property"`: Search French parcels by address/bbox or screen French property rights and copropriétés without `q` (`property_kind="all|ownership|copropriete"`, `department`, `commune`, `siren`, `min_lots`).
+   - `kind="document"`: Full-text search across indexed French RNE filings (`q`, `country_code`) or co-mention lookup (`mentions_for="<siren>"`).
+2. **`get_entity`**: Retrieve a canonical entity dossier in compact Markdown by default (`country_code`, `id`, `kind`, `format`, `records` across 32 record types, `records_limit`) **or** compare 2–10 companies side by side via `entities=[{"country_code":"FR","id":"..."}, ...]`.
+3. **`get_graph`**: Traverse a French relationship network (`mode="network"`, `depth`, `edge_types`, `limit`) **or** trace a company's sourced multi-hop control chain with cycle detection and distinct `auditor` / `shareholder` / `control` edges (`mode="control_chain"`). A mandate alone cannot establish beneficial ownership.
+4. **`screen`**: Check a name (`q`) against 8 official sanctions & cross-debarment regimes, PEPs, and debarment lists **or** screen and prioritize a portfolio of 1–25 entities across countries (`entities=[...]`). Empty results cannot establish clearance; verify hits with the official publisher.
+5. **`get_market`**: Fetch French NAF/APE financial benchmarks P10–P90 (`kind="sector"`, `activity_code`, `year`, `revenue_band`) **or** French DVF median prices per m² and INSEE Filosofi income indicators (`kind="real_estate"`, `commune_code` / `commune_name`).
 
 ## Built-In MCP Prompts
 
@@ -58,27 +58,24 @@ curl -L https://folio.ordalie.com/real-estate/FR/33063-bordeaux.md
 ## Core Workflows
 
 ### 1. KYB and Corporate Due Diligence
-1. Call `search_entities` with the company name and ISO-2 `country_code` (e.g. `FR`, `GB`, `US`, `DE`, `JP`, `AU`, `NO`, `FI`, `IE`, `BE`, `CA`, `SG`) to resolve the canonical national identifier.
-2. Call `get_entity` with `format: "markdown"` to inspect identity, insolvency & PSE restructuring alerts, financials, officers, collective agreements (ACCO), regulatory sanctions (AMF/ACPR/ADLC/CNIL/DGCCRF), and official sources.
-3. Call `screen_sanctions` on the company name and key directors.
-4. For French companies, call `get_sector_benchmarks` with the company's NAF code to compare margins and equity against peers.
+1. Call `search(kind="company", q=..., country_code=...)` to resolve the canonical national identifier.
+2. Call `get_entity(country_code=..., id=...)` (Markdown default; select `records` when using `format="json"` to avoid oversized payloads) to inspect identity, financials, directors, UBOs, insolvency/PSE alerts, EU ESMA authorizations, US SEC EDGAR/FDA filings, procurement, patents, ACCO agreements, ESG, and regulatory enforcement.
+3. Call `get_graph(mode="control_chain", country_code=..., id=..., depth=2)` for sourced control & ownership structure.
+4. Call `screen(q=...)` or `screen(entities=[...])` on the target and key officers.
+5. For French companies, call `get_market(kind="sector", activity_code=<naf>)` to benchmark margins against NAF peers.
 
 ### 2. B2B Market & M&A Screening
-1. Call `search_entities` with `country_code: "FR"` and structured filters (e.g., `enterprise_category: "PME"`, `officer_age_min: "60"`, `turnover_min: "2000000"`, `exclude_activity_code: "64.20Z,68.20B"` for SME succession targets, or `turnover_growth_min: "20"` for high-growth companies).
+1. Call `search(kind="company", country_code="FR", ...)` with structured filters (e.g., `enterprise_category="PME"`, `officer_age_min=60`, `turnover_min=2000000`, `exclude_activity_code="64.20Z,68.20B"`).
+2. Compare the shortlisted 2–10 targets side by side in a single `get_entity(entities=[...])` call.
 
-### 3. UBO and Corporate Group Mapping
-1. Call `get_entity_graph` on the target company to list parent holdings, subsidiaries, beneficial owners (`control`), and shared directors (`appointment`).
-2. Follow parent or subsidiary IDs with `get_entity` or `get_entity_graph` to trace multi-tier structures.
-
-### 4. French Real Estate & Catchment Analysis
-1. Call `get_commune_real_estate` with a commune name or 5-digit INSEE code (e.g. `33063` Bordeaux, `75115` Paris 15e) to inspect DVF €/m² and INSEE Filosofi 2023 income & affordability.
-2. Call `get_entity` with `records: ["ownership", "risk", "label", "notice"]` to inspect corporate land parcels (MAJIC), Géorisques SSP soil-pollution risks, and RGE/EPV certifications.
+### 3. French Real Estate & Property Screening
+1. Call `get_market(kind="real_estate", commune_name="Bordeaux")` (or 5-digit `commune_code`) for DVF €/m² and INSEE Filosofi income & affordability.
+2. Call `search(kind="property", department="75", property_kind="copropriete", min_lots=100)` or `search(kind="property", siren=...)` for French property rights and copropriétés.
 
 ## National Identifier Formats
 
 - `FR`: 9-digit SIREN (14-digit SIRET is normalized automatically)
 - `GB`: 8-character Companies House number (zero-padded, e.g. `00000006`)
 - `US`: SEC EDGAR CIK, state registry ID (`NY-...`, `TX-...`, `CO-...`, `CT-...`, `OR-...`, `PA-...`, `DE-...`, `HI-...`), or `EIN-...`
-- `DE`: Handelsregister identifier
-- `NO` / `FI` / `IE` / `AU` / `JP` / `BE` / `SE` / `CA` / `SG`: national registry number
+- `DE` / `BE` / `BR` / `CA` / `CH` / `CZ` / `DK` / `EE` / `ES` / `FI` / `IE` / `IL` / `IT` / `JP` / `LT` / `LU` / `LV` / `NL` / `NO` / `PL` / `RO` / `SE` / `SG` / `SK`: national registry identifier
 - Global: 20-character ISO 17442 LEI

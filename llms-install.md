@@ -20,12 +20,11 @@ Add the following entry to your MCP settings JSON (`cline_mcp_settings.json`, `.
       "url": "https://folio.ordalie.com/mcp",
       "disabled": false,
       "autoApprove": [
-        "search_entities",
+        "search",
         "get_entity",
-        "get_entity_graph",
-        "screen_sanctions",
-        "get_sector_benchmarks",
-        "get_commune_real_estate"
+        "get_graph",
+        "screen",
+        "get_market"
       ]
     }
   }
@@ -34,7 +33,7 @@ Add the following entry to your MCP settings JSON (`cline_mcp_settings.json`, `.
 
 ## Verification
 
-After adding the server, verify connectivity by calling `tools/list` (expect 6 read-only tools) or invoking:
+After adding the server, verify connectivity by calling `tools/list` (expect 5 orthogonal read-only tools: `search`, `get_entity`, `get_graph`, `screen`, `get_market`) or invoking:
 
 ```json
 {

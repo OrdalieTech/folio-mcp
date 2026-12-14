@@ -1,6 +1,6 @@
 # Folio by Ordalie
 
-Look up **80M+ official legal entities across 28 national registries (24 instant-search + 4 on-demand) and global GLEIF LEI (200+ countries)** directly in your AI agent: unified canonical corporate identity, active and former directors, beneficial owners (UBOs), group ownership graphs, financial statements, US SEC EDGAR daily material filings & Form D / IAPD, EU ESMA financial licenses & sanctions (30 EEA countries), US FDA enforcement recalls, EU TED & FR BOAMP/DECP public procurement, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + Géorisques), 203k FR/EP patents, collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), French regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official multi-country PEP registers, and **8-regime sanctions & cross-debarment screening** (including Canada SEMA and World Bank Cross-Debarment), backed by verifiable official publisher provenance.
+Look up **80M+ official legal entities across 28 national registries (24 instant-search + 4 on-demand) and global GLEIF LEI (200+ countries)** directly in your AI agent: unified canonical corporate identity, active and former directors, beneficial owners (UBOs), sourced control chains and ownership graphs, financial statements, US SEC EDGAR daily material filings & Form D / IAPD, EU ESMA financial licenses & sanctions (30 EEA countries), US FDA enforcement recalls, EU TED & FR BOAMP/DECP public procurement, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + copropriétés + Géorisques), 203k FR/EP patents, indexed RNE corporate filings, collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), French regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official multi-country PEP registers, and **8-regime sanctions & cross-debarment screening** (including Canada SEMA and World Bank Cross-Debarment), backed by verifiable official publisher provenance.
 
 Published by [Ordalie](https://ordalie.com) at [folio.ordalie.com](https://folio.ordalie.com).
 
@@ -28,16 +28,20 @@ claude mcp add --transport http folio https://folio.ordalie.com/mcp
 
 - **Agent Skills**: Browse and install all 5 skills via [skills.sh/OrdalieTech/folio-mcp](https://skills.sh/OrdalieTech/folio-mcp) (compatible with Claude Code, Codex, Cursor, and OpenCode).
 
-Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP access are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents).
+Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP access are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents) and [folio.ordalie.com/llms.txt](https://folio.ordalie.com/llms.txt).
 
-## Tools (6 read-only tools)
+## Tools (5 orthogonal read-only tools)
 
-- `search_entities`: Search companies, French persons, or French properties across 28 national registries (24 instant-search: AU, BE, BR, CA, CH, CZ, DE, EE, ES, FI, FR, GB, IE, IL, JP, LT, LU, LV, NO, PL, RO, SE, SG, US; plus 4 on-demand: DK, IT, NL, SK) and global GLEIF LEI, with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
-- `get_entity`: Retrieve a unified canonical entity dossier (identity, financials, active & former directors, beneficial owners, EU ESMA authorizations/sanctions, US SEC EDGAR/Form D/FDA recalls, EU TED & FR BOAMP procurement, patents, ESG/Egapro/BEGES, collective agreements, regulatory sanctions, ICIJ/PEP references, and official sources) as compact 2 to 4 KB Markdown or JSON.
-- `get_entity_graph`: Trace corporate ownership, control, subsidiaries, and shared-officer links.
-- `screen_sanctions`: Screen names against 8 official sanctions & cross-debarment regimes (FR DG Trésor, EU, UN, US OFAC, UK FCDO, CH SECO, Canada SEMA, and World Bank Cross-Debarment).
-- `get_sector_benchmarks`: Fetch French NAF sector P10 to P90 turnover, EBITDA, EBIT, and net margin percentiles across 670 sectors.
-- `get_commune_real_estate`: Fetch official French DVF median prices per m² (apartments, houses, commercial premises) and INSEE Filosofi 2023 median income, poverty rate, and affordability ratio for 35,000+ communes.
+1. **`search`**: Unified search across `kind="company" | "person" | "property" | "document"`:
+   - Companies across 28 national registries (24 instant-search: AU, BE, BR, CA, CH, CZ, DE, EE, ES, FI, FR, GB, IE, IL, JP, LT, LU, LV, NO, PL, RO, SE, SG, US; plus 4 on-demand: DK, IT, NL, SK) and global GLEIF LEI, with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
+   - French property rights & copropriétés screening (`kind="property"`, `property_kind="all|ownership|copropriete"`, `department`, `commune`, `siren`, `min_lots`).
+   - Full-text search over indexed RNE corporate filings and co-mentions (`kind="document"`, `q` or `mentions_for`).
+2. **`get_entity`**: Retrieve a canonical entity dossier (`country_code`, `id`, `kind`, `records` across 32 record types, `records_limit`, compact Markdown default or JSON) **or** compare 2–10 entities side by side via `entities[]`.
+3. **`get_graph`**: Traverse a French relational network (`mode="network"`) **or** follow a company's sourced multi-hop control chain with cycle detection and distinct `auditor` / `shareholder` / `control` edges (`mode="control_chain"`).
+4. **`screen`**: Screen a name (`q`) against 8 official sanctions & cross-debarment regimes, PEPs, and debarment lists **or** prioritize a multi-country portfolio of 1–25 entities in one call (`entities[]`).
+5. **`get_market`**: Fetch French NAF sector P10–P90 financial benchmarks (`kind="sector"`, `activity_code`, `year`, `revenue_band`) **or** French DGFiP DVF median prices per m² and INSEE Filosofi income indicators by commune (`kind="real_estate"`, `commune_code` / `commune_name`).
+
+*(Legacy tool names `search_entities`, `get_entity_graph`, `screen_sanctions`, `get_sector_benchmarks`, and `get_commune_real_estate` remain supported server-side as silent aliases for backwards compatibility.)*
 
 ## Prompts (4 built-in workflows)
 
@@ -50,20 +54,25 @@ Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP access are
 
 This repository ships 5 composable agent skills under `skills/`:
 
-- `skills/folio/SKILL.md`: General Folio MCP & direct Markdown usage across 26 countries.
+- `skills/folio/SKILL.md`: General Folio MCP (5 tools) & direct Markdown usage across 28 national registries + GLEIF LEI.
 - `skills/folio-due-diligence/SKILL.md`: End-to-end KYB / KYC / M&A corporate due diligence playbook.
-- `skills/folio-b2b-screening/SKILL.md`: Multi-criteria French & European B2B target screening.
-- `skills/folio-sanctions-pep/SKILL.md`: Sanctions, enforcement, ICIJ Offshore Leaks, and PEP compliance checks.
-- `skills/folio-french-real-estate/SKILL.md`: French municipal DVF pricing, Filosofi affordability, and corporate land portfolios.
+- `skills/folio-b2b-screening/SKILL.md`: Multi-criteria French & European B2B target screening and side-by-side comparison.
+- `skills/folio-sanctions-pep/SKILL.md`: Single-name and portfolio sanctions, enforcement, ICIJ Offshore Leaks, and PEP compliance checks.
+- `skills/folio-french-real-estate/SKILL.md`: French municipal DVF pricing, Filosofi affordability, copropriété screening, and corporate land portfolios.
 
-## Direct Markdown (no MCP required)
+## Direct Markdown & HTTP API
 
-Every company, real-estate, and benchmark page also supports zero-auth Markdown via `Accept: text/markdown` or the `.md` suffix:
+Every company, real-estate, and benchmark page supports zero-auth Markdown via `Accept: text/markdown` or the `.md` suffix:
 
 ```http
 GET https://folio.ordalie.com/company/FR/775670417
 Accept: text/markdown
 ```
+
+For programmatic exports and monitoring (with an `api-key` header):
+- `GET /v1/search` (`company`, `person`, `property`, `document`, plus `format=csv|xlsx` up to 1,000 rows)
+- `GET /v1/entity` (`format=csv|xlsx` for annual accounts) and `POST /v1/entity` (batch resolution 1–100)
+- `GET /v1/events` (`entities` or `watchlist_id`), `/v1/watchlists`, and `/v1/webhooks`
 
 ## Official registries & inspector
 

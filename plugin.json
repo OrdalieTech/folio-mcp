@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "Folio",
-  "version": "1.1.2",
-  "description": "Zero-auth intelligence across 80M+ official companies in 26 countries: corporate registries, directors, beneficial owners, ownership graphs, 6 sanctions regimes, financial benchmarks, ESG & regulatory alerts, and French real estate (DVF + Filosofi).",
+  "version": "1.2.0",
+  "description": "Zero-auth MCP (5 orthogonal tools) across 80M+ official companies in 28 national registries + global GLEIF LEI: corporate dossiers, side-by-side comparisons, sourced control chains, 8 sanctions & cross-debarment regimes, filings search, NAF benchmarks, and French real estate (DVF + Filosofi + copropri\u00e9t\u00e9s).",
   "author": {
     "name": "Ordalie",
     "url": "https://ordalie.com"

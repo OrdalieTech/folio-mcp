@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.OrdalieTech/folio",
   "title": "Folio by Ordalie",
-  "description": "Free zero-auth MCP for 80M+ companies across 26 countries, sanctions, graphs & DVF.",
-  "version": "1.1.2",
+  "description": "Free zero-auth MCP (5 tools): 80M+ companies in 28 registries + LEI, 8 sanctions, graphs & DVF.",
+  "version": "1.2.0",
   "websiteUrl": "https://folio.ordalie.com",
   "repository": {
     "url": "https://github.com/OrdalieTech/folio-mcp",
