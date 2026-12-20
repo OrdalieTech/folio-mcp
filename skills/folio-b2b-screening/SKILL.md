@@ -1,24 +1,21 @@
 ---
 name: folio-b2b-screening
-description: Screen, shortlist, and compare B2B acquisition targets, suppliers, or prospects across France and 27+ international registries using Folio's structured financial, sector, regional, filing, and BODACC screening filters.
+description: Shortlist French suppliers, peers or acquisition targets using Folio company filters. Compare registered identities and disclosed accounts with source dates and coverage limits.
 ---
 
-# Folio B2B & M&A Market Screening
+# Supplier and market research
 
-Use this workflow when a user wants to build a target list, shortlist acquisition candidates, screen suppliers, or analyze a market segment.
+Start from the user’s geography, sector and financial criteria. Use Folio's `search` tool. For example, these arguments find French company candidates by activity and minimum reported turnover in euros.
 
-## Workflow
+```json
+{"kind":"company","country_code":"FR","activity_code":"62.01Z","turnover_min":"2000000","per_page":5,"format":"json"}
+```
 
-1. **Translate criteria into structured `search(kind="company", ...)` filters**:
-   - Geography: `country_code`, `region` (`IDF`, `ARA`, `PACA`, `OCC`, `NAQ`, `HDF`, `GES`, `PDL`, `BRE`, `NOR`), `department` (comma-separated, e.g. `"75,92,93,94"`), `postal_code`.
-   - Sector: `activity_code` (e.g. `"62.01Z"`), `exclude_activity_code` (e.g. `"64.20Z,68.20B"` to exclude holdings and real-estate SCIs).
-   - Size & Financials: `turnover_min`/`max`, `net_income_min`/`max`, `turnover_growth_min`/`max`, `net_margin_min`/`max`, `share_capital_min`/`max`, `workforce_min`, `enterprise_category` (`PME`, `ETI`, `GE`).
-   - Governance & Signals: `officer_age_min`/`max` (transmission targets), `has_corporate_officer`, `bodacc_event` (`insolvency`, `capital_increase`, `officer_change`, `hq_transfer`, `business_sale`), `has` (`contract`, `ownership`, `listing`, `insolvency`), `is_ess`, `is_mission`.
-   - Pagination: `page`/`per_page` or `limit`/`offset`.
-2. **Compare shortlisted candidates side by side**: Pass the top 2–10 candidates to `get_entity(entities=[{"country_code": ..., "id": ...}, ...])` for an instant structured comparison, or pull individual full dossiers with `get_entity(country_code, id)`.
-3. **Contextualize with sector norms (FR)**: Call `get_market(kind="sector", activity_code=<naf>, year=..., revenue_band=...)` for French NAF P10–P90 cohorts.
-4. **Portfolio risk triage (optional)**: Run `screen(entities=[...])` (up to 25 shortlisted companies) to flag any sanctions, debarment, or compliance hits before outreach.
+- Use strings for monetary bounds and workforce filters. Add `department`, `region`, `postal_code`, `has` or `bodacc_event` only when relevant. Consult the current input schema for accepted values. French-specific filters narrow the scope to France.
+- Use `page` and `per_page` for company results. Check `scan_incomplete`, `national_index_unavailable`, `partial_countries` and `result_window`. Report a partial count as provisional. An anonymous search covers local or cached data.
+- Verify company identity by country and register ID. Compare 2–10 companies with `get_entity` using only `entities` and `format="json"`. For one candidate, use a separate `get_entity` with `country_code`, `id` and `records=["accounts"]` to check the reporting period, currency and consolidation scope.
+- For an RGE qualification, request `label` and `establishment` for each company. Match `values.establishment_id` on the `fr.rge` label to an active site’s SIRET from `fr.sirene`. Check the specialty, start date and expiry against the entire requested period. Recommend verifying the site and certificate again with the issuer before deciding.
+- Check `commercial_use_opt_out` on each French dossier. Exclude objections from outreach. A missing or false flag gives no permission to contact anyone.
+- For a French benchmark, use `get_market` with `kind="sector"`, the same `activity_code` and a matching `year` and `revenue_band` when known. Name the cohort and sample size if supplied.
 
-## Output
-
-- Present a clean Markdown comparison table (Name, ID, City, Turnover, Net Income / Margin, Workforce, Key Signal) with canonical `https://folio.ordalie.com/company/...` links.
+Show the company ID, matching criteria, source and period for each result. Keep unavailable figures unknown. Explain why a company qualified and which comparisons remain uncertain.

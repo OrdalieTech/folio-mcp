@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "Folio",
   "version": "1.2.0",
-  "description": "Zero-auth MCP (5 orthogonal tools) across 80M+ official companies in 28 national registries + global GLEIF LEI: corporate dossiers, side-by-side comparisons, sourced control chains, 8 sanctions & cross-debarment regimes, filings search, NAF benchmarks, and French real estate (DVF + Filosofi + copropri\u00e9t\u00e9s).",
+  "description": "Search company registers and GLEIF by ID. Read filings, review relationships, check list matches and explore French real estate. Coverage varies by source.",
   "author": {
     "name": "Ordalie",
     "url": "https://ordalie.com"

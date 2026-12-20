@@ -1,28 +1,20 @@
 ---
 name: folio-due-diligence
-description: Run complete corporate KYC/KYB and M&A due diligence across 28 national registries + global GLEIF LEI using Folio MCP (identity, directors, beneficial owners, sourced control chains, financials, side-by-side comparisons, 8 sanctions regimes, PEPs, ICIJ Offshore Leaks, filings, and ESG/compliance signals).
+description: Research a supplier or acquisition target with Folio. Check identity, company filings, reported accounts and control links against available register evidence.
 ---
 
-# Folio Corporate Due Diligence (KYB / KYC / M&A)
+# Corporate due diligence
 
-Use this workflow whenever a user asks for due diligence, KYC/KYB verification, background checks, or corporate analysis on any company across 28 national registries (`AU`, `BE`, `BR`, `CA`, `CH`, `CZ`, `DE`, `DK`, `EE`, `ES`, `FI`, `FR`, `GB`, `IE`, `IL`, `IT`, `JP`, `LT`, `LU`, `LV`, `NL`, `NO`, `PL`, `RO`, `SE`, `SG`, `SK`, `US`) plus global GLEIF LEI (200+ countries).
+Use the read-only Folio MCP tools for the question asked. Identify the company before researching related people or entities.
 
-## Workflow
+1. **Resolve the company.** Use the supplied country and register ID, or call `search` by name and country. If several companies fit, compare the address and registration number or ask for clarification. GLEIF-only coverage is limited to entities with a Legal Entity Identifier. A GLEIF record alone cannot confirm current national registration.
+2. **Check the records.** Call `get_entity` with `country_code`, string `id` and `format="json"`. Request only relevant groups, such as `records=["accounts","filing","appointment"]`. Read `attribute_sources`, record references and source outcomes. If a date or figure is missing, report it as unknown. Compare periods, currencies and consolidation scope before drawing a financial conclusion.
+3. **Trace control when requested.** Use `get_graph` with `mode="control_chain"` and the company identifiers. Inspect `hops[].source`, role, direction, dates, cycles and incomplete branches. A mandate, a shareholding or GLEIF accounting consolidation alone cannot identify a beneficial owner. Identify a beneficial owner only from an explicit declaration about an individual.
+   - In `control_chain` JSON, a `shareholder` hop with `hops[].source` set to `fr.amf.bdif` or `fr.amf.oam` can represent a voting-rights-only threshold disclosure. Check the disclosure under `control` in the issuer’s `get_entity` result or read the original notice. Report voting rights separately from any disclosed share of capital and verify current holdings independently.
+   - Preserve the categories and ranges in UK significant control statements (`gb.psc`). Latvia reports beneficial owner declarations (`lv.ur`) separately from registered shareholdings.
+   - Public dossiers, MCP `get_entity` and the `network` mode exclude French INPI declarations (`fr.rbe`). Only `get_graph` with `mode="control_chain"`, an accredited key and configured INPI access can return them over MCP. Keep restricted results private and out of shared caches.
+   - In `folio://vocabulary`, `configured` describes server setup. When `requires_register_access` is true, the caller also needs separate register access. The separate `fr.infogreffe` source requires authenticated HTTP and the caller’s own register credentials.
+4. **Investigate specific events.** For French filing text, call `search` with `kind="document"`, `country_code="FR"`, the company’s `entity_id` and the relevant `q`. The `fr_act_review` prompt accepts a `siren` and public keywords in `q`. Match the document to the INPI filing inventory and check the original PDF before quoting. A mention in a filing alone cannot establish a relationship.
+5. **Handle list checks separately.** When requested, use `screen` with the company name in `q` and `format="json"`. Report `screening.publication_state`, any `partial_match_limited_lists` and whether `has_more_results` is true. Verify candidates with the publisher. An empty response cannot establish clearance.
 
-1. **Resolve the entity**: If no register ID (SIREN, Company Number, CIK, UID, Org.nr, LEI) is supplied, call `search(kind="company", q=..., country_code=...)` (or `country_code="ALL"`).
-2. **Pull the full dossier (or compare peers)**:
-   - Single entity: call `get_entity(country_code, id)` (compact Markdown default; when requesting `format="json"`, specify `records=[...]` to keep payloads compact). Extract identity, status, share capital, active/former officers, beneficial owners (UBOs), financial history, regulatory alerts (ESMA, SEC EDGAR, FDA, AMF/ACPR/ADLC/CNIL/DGCCRF), procurement (TED/BOAMP), patents, real-estate portfolio, and ESG metrics.
-   - Multi-entity comparison: pass `entities=[{"country_code": ..., "id": ...}, ...]` (2–10 entities) to `get_entity` for a side-by-side comparison.
-3. **Trace ownership and control**:
-   - Call `get_graph(mode="control_chain", country_code, id, depth=2)` for a sourced multi-hop control chain with cycle detection and distinct `auditor` / `shareholder` / `control` edges.
-   - Call `get_graph(mode="network", country_code, id, depth=1)` for broader officer and relational links.
-4. **Search corporate filings (FR)**: When checking capital changes, statutory events, or co-mentioned counterparties, call `search(kind="document", q=..., country_code="FR")` or `search(kind="document", mentions_for=<siren>)`.
-5. **Screen sanctions & PEPs**: Call `screen(q=<company_name>)` (or batch up to 25 entities/officers with `screen(entities=[...])`) across 8 official sanctions & cross-debarment regimes, PEPs, and debarment lists.
-6. **Benchmark financials (FR)**: When a French NAF/APE code is present, call `get_market(kind="sector", activity_code=<naf>)` to position turnover and margins against P10–P90 sector peers.
-
-## Rules
-
-- Always cite official register identifiers, dates, and publisher provenance returned by Folio, and check source outcomes for any unanswered upstream records.
-- Never fabricate missing figures; explicitly state when a register does not publish a field.
-- A corporate mandate alone does not establish beneficial ownership; empty sanctions results do not establish clearance.
-- Note that ICIJ Offshore Leaks or PEP mentions are factual public references and do not imply illegality.
+Lead with the company ID and the answer to the user’s question. For each material finding include the source, reference or link, relevant date and any conflict or gap. Distinguish the date of the event from the date the source was checked. Avoid inferring wrongdoing from a public mention.

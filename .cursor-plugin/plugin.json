@@ -1,7 +1,7 @@
 {
   "name": "folio",
   "version": "1.2.0",
-  "description": "Free official company, director, beneficial-owner, control-chain, sanctions, financial-benchmark, corporate-filing, and French real-estate intelligence across 80M+ entities in 28 national registries and global GLEIF LEI.",
+  "description": "Search company registers and GLEIF by ID. Read filings, review relationships, check list matches and explore French real estate. Coverage varies by source.",
   "author": {
     "name": "Ordalie",
     "email": "support@ordalie.com",

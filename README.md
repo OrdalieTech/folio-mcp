@@ -1,89 +1,85 @@
 # Folio by Ordalie
 
-Look up **80M+ official legal entities across 28 national registries (24 instant-search + 4 on-demand) and global GLEIF LEI (200+ countries)** directly in your AI agent: unified canonical corporate identity, active and former directors, beneficial owners (UBOs), sourced control chains and ownership graphs, financial statements, US SEC EDGAR daily material filings & Form D / IAPD, EU ESMA financial licenses & sanctions (30 EEA countries), US FDA enforcement recalls, EU TED & FR BOAMP/DECP public procurement, French NAF sector benchmarks, French real estate (DVF + INSEE Filosofi + MAJIC + copropriétés + Géorisques), 203k FR/EP patents, indexed RNE corporate filings, collective agreements (DILA ACCO), ESG disclosures (Egapro, ADEME BEGES Scope 1/2/3 & CSRD), French regulatory enforcement (AMF, ACPR, ADLC, CNIL, DGCCRF), ICIJ Offshore Leaks cross-references, official multi-country PEP registers, and **8-regime sanctions & cross-debarment screening** (including Canada SEMA and World Bank Cross-Debarment), backed by verifiable official publisher provenance.
+Look up a company by register ID, read a filing and see which source supports the answer. Folio gives agents five read-only MCP tools. The records you can retrieve depend on the country, publisher and public disclosure rules.
 
-Published by [Ordalie](https://ordalie.com) at [folio.ordalie.com](https://folio.ordalie.com).
+## Try one company
 
-## Remote MCP server (zero login)
+[Connect Folio](llms-install.md) over Streamable HTTP at `https://folio.ordalie.com/mcp`. Public trials need no Folio account or key within usage limits. [Commercial integration and higher throughput](https://folio.ordalie.com/terms) require an authorized key. Your client may require sign-in or administrator approval.
 
-Connect directly to the Streamable HTTP endpoint with no API key required:
+**English**
 
-```text
-https://folio.ordalie.com/mcp
+> Find OVH in Roubaix and confirm SIREN 424761419. Read up to 25 notices with get_entity in JSON. For the accounts closed on 31 August 2025, cite the BODACC record ID, publication date and link. If the notice is missing, say so.
+
+**Français**
+
+> Retrouve OVH à Roubaix et vérifie le SIREN 424761419. Lis jusqu’à 25 avis avec get_entity en JSON. Pour le dépôt des comptes clos le 31 août 2025, cite l’identifiant BODACC, la date de publication et le lien. Si l’avis manque, signale-le.
+
+With the country and SIREN, call `get_entity` directly. If you only have the name and location, start with `search` using `q="OVH"`, `country_code="FR"` and `postal_code="59100"`. Confirm the SIREN before using these arguments.
+
+```json
+{"country_code":"FR","id":"424761419","records":["notice"],"records_limit":25,"format":"json"}
 ```
 
-Anonymous access is read-only and requires no account or API key within reasonable fair-use limits. Pass `Authorization: Bearer <FOLIO_API_KEY>` only when you need extended quotas.
+Check the returned country and identifier before quoting a fact. Follow the source references when available. A missing date stays unknown. For this example, check the [BODACC notice](https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202600111941). Distinguish the reporting period end from the publication date. The notice alone cannot establish the filing day.
 
-### One-click install
+## Choose a tool
 
-- **Claude**: [Connect Folio by Ordalie in Claude](https://claude.ai/directory/connectors/ordalie-folio) (published in the official Claude Connectors Directory)
-- **ChatGPT**: [Install Folio by Ordalie in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14ffd47b448191aaff6ed52bbf6eaa) (published in the official OpenAI ChatGPT Directory)
-- **Cursor**: [Install Folio in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=folio&config=eyJ1cmwiOiJodHRwczovL2ZvbGlvLm9yZGFsaWUuY29tL21jcCJ9)
-- **VS Code**: [Install Folio in VS Code](vscode:mcp/install?%7B%22name%22%3A%22folio%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffolio.ordalie.com%2Fmcp%22%7D)
-- **Claude Code**:
+| What you need | Tool and inputs |
+| --- | --- |
+| Find candidates | `search` by name and country. Select `kind` for companies, people, parcels or indexed documents. Check the identifier and registered address before choosing a result. |
+| Read records or compare companies | `get_entity` with `country_code` and `id`. For a comparison, use only `entities` with 2–10 companies and optional `format`. Compare the same periods, currency and consolidation scope. |
+| Investigate a relationship | `get_graph` with `mode="network"` for French relationships or `mode="control_chain"` for sourced company links. Check the source, role and date of each link. The graph can be incomplete. |
+| Review list candidates | `screen` with `q` for a name or `entities` for 1–25 companies and people. Verify identity and list type with the publisher. An empty result cannot establish clearance. |
+| Check a French market | `get_market` with a sector’s activity code or a commune’s INSEE code or name. Report the period and sample size when supplied. |
 
-```bash
-claude mcp add --transport http folio https://folio.ordalie.com/mcp
+Markdown is the default. Choose `format="json"` for structured evidence. An anonymous `get_entity` lookup for one ID can consult publishers within their quotas. Other anonymous MCP requests use local or cached data. A failed search leaves the company’s existence unresolved. Where only GLEIF is available, coverage is limited to entities with a Legal Entity Identifier (LEI).
+
+Read `folio://vocabulary` for the sources and record types supported in each country. Some country indexes contain only GLEIF records linked to local IDs. In `coverage[].sources[]`, `configured` describes server setup. When `requires_register_access` is true, the caller needs separate access to the register. This applies to `fr.rbe` and `fr.infogreffe`.
+
+## French beneficial owners · Bénéficiaires effectifs en France
+
+**English** · Public dossiers, MCP `get_entity` and `get_graph` in `network` mode exclude declarations from the French beneficial ownership register (INPI RBE, `fr.rbe`). Only `get_graph` with `mode="control_chain"` can return relationships derived from those declarations over MCP. This requires an accredited key and configured INPI access on the server. Identify a beneficial owner only from an explicit declaration about an individual.
+
+**Français** · Les fiches publiques, `get_entity` et le mode `network` de `get_graph` excluent les déclarations du registre des bénéficiaires effectifs de l’INPI (RBE, `fr.rbe`). En MCP, seul `get_graph` avec `mode="control_chain"` peut restituer des liens issus de ces déclarations. Il faut une clé habilitée et un accès à l’INPI configuré sur le serveur. Dans le vocabulaire, `configured` décrit la configuration du serveur. Si `requires_register_access` vaut `true`, la source exige un droit d’accès distinct. Seule une déclaration explicite concernant une personne physique permet de la présenter comme bénéficiaire effectif.
+
+**English** · In `control_chain` JSON, a `shareholder` hop with `hops[].source` set to `fr.amf.bdif` or `fr.amf.oam` can represent a voting-rights-only threshold disclosure. Check the disclosure under `control` in the issuer’s `get_entity` result or read the original notice. Report voting rights separately from any disclosed share of capital and verify current holdings independently.
+
+**Français** · Dans le JSON de `control_chain`, un lien `shareholder` dont la source (`hops[].source`) est `fr.amf.bdif` ou `fr.amf.oam` peut correspondre à un franchissement de seuil portant uniquement sur les droits de vote. Vérifiez la déclaration dans le groupe `control` du résultat `get_entity` de l’émetteur ou dans l’avis original. Indiquez les droits de vote séparément de toute part du capital déclarée et vérifiez l’actionnariat actuel auprès d’une source distincte.
+
+## Workflows
+
+Browse the [skills directory](https://www.skills.sh/ordalietech/folio-mcp) or review the workflows in this repository. A skill gives an agent instructions. Connect the server separately. To install just the company lookup workflow with the [Skills CLI](https://github.com/vercel-labs/skills), run the following command.
+
+```sh
+npx skills add OrdalieTech/folio-mcp --skill folio
 ```
 
-- **Agent Skills**: Browse and install all 5 skills via [skills.sh/OrdalieTech/folio-mcp](https://skills.sh/OrdalieTech/folio-mcp) (compatible with Claude Code, Codex, Cursor, and OpenCode).
+- [Company lookup](skills/folio/SKILL.md)
+- [Corporate due diligence](skills/folio-due-diligence/SKILL.md)
+- [Supplier and market research](skills/folio-b2b-screening/SKILL.md)
+- [Sanctions and PEP review](skills/folio-sanctions-pep/SKILL.md)
+- [French property research](skills/folio-french-real-estate/SKILL.md)
 
-Full setup instructions for ChatGPT, Mistral Le Chat, and direct HTTP access are available at [folio.ordalie.com/agents](https://folio.ordalie.com/agents) and [folio.ordalie.com/llms.txt](https://folio.ordalie.com/llms.txt).
+If your client supports MCP prompts, use `prompts/list` to discover five templates. Request a template with `prompts/get` and review the instructions before calling a tool.
 
-## Tools (5 orthogonal read-only tools)
+| Prompt | English | Français |
+| --- | --- | --- |
+| `company_due_diligence` | Review a company’s filings and reported relationships | Vérifier les dépôts et les liens déclarés d’une entreprise |
+| `sanctions_screening` | Check possible list matches and coverage gaps | Vérifier les correspondances possibles et les lacunes des listes |
+| `fr_act_review` | Locate a clause in a French filing and verify the original PDF | Retrouver une clause dans un acte français et vérifier le PDF original |
+| `b2b_market_sourcing` | Find French companies by activity and area | Rechercher des entreprises françaises par activité et territoire |
+| `commune_real_estate_brief` | Compare median sale prices in a French commune | Comparer les prix de vente médians dans une commune française |
 
-1. **`search`**: Unified search across `kind="company" | "person" | "property" | "document"`:
-   - Companies across 28 national registries (24 instant-search: AU, BE, BR, CA, CH, CZ, DE, EE, ES, FI, FR, GB, IE, IL, JP, LT, LU, LV, NO, PL, RO, SE, SG, US; plus 4 on-demand: DK, IT, NL, SK) and global GLEIF LEI, with deep B2B screening filters (region, multi-department, NAF & NAF exclusions, legal form, turnover/net income/share capital, YoY growth, net margin, workforce, enterprise category, director age, corporate officers, ESS/mission status, public contracts, land ownership, insolvency & BODACC events).
-   - French property rights & copropriétés screening (`kind="property"`, `property_kind="all|ownership|copropriete"`, `department`, `commune`, `siren`, `min_lots`).
-   - Full-text search over indexed RNE corporate filings and co-mentions (`kind="document"`, `q` or `mentions_for`).
-2. **`get_entity`**: Retrieve a canonical entity dossier (`country_code`, `id`, `kind`, `records` across 32 record types, `records_limit`, compact Markdown default or JSON) **or** compare 2–10 entities side by side via `entities[]`.
-3. **`get_graph`**: Traverse a French relational network (`mode="network"`) **or** follow a company's sourced multi-hop control chain with cycle detection and distinct `auditor` / `shareholder` / `control` edges (`mode="control_chain"`).
-4. **`screen`**: Screen a name (`q`) against 8 official sanctions & cross-debarment regimes, PEPs, and debarment lists **or** prioritize a multi-country portfolio of 1–25 entities in one call (`entities[]`).
-5. **`get_market`**: Fetch French NAF sector P10–P90 financial benchmarks (`kind="sector"`, `activity_code`, `year`, `revenue_band`) **or** French DGFiP DVF median prices per m² and INSEE Filosofi income indicators by commune (`kind="real_estate"`, `commune_code` / `commune_name`).
+For `fr_act_review`, provide a valid nine-digit `siren` and public keywords in `q`. The prompt prepares two calls without running them. Only some filings are indexed. Check the original before quoting a passage or page. Keep confidential material and attachments out of the request.
 
-*(Legacy tool names `search_entities`, `get_entity_graph`, `screen_sanctions`, `get_sector_benchmarks`, and `get_commune_real_estate` remain supported server-side as silent aliases for backwards compatibility.)*
+## Other access
 
-## Prompts (4 built-in workflows)
+Read a public company summary as Markdown, following any redirect to its canonical address.
 
-- `company_due_diligence`: Structured KYC/KYB brief combining registry, ownership graph, financials, and sanctions.
-- `sanctions_screening`: 8-regime sanctions & cross-debarment check with identity cross-verification.
-- `b2b_market_sourcing`: Multi-criteria B2B company screening and benchmarking workflow.
-- `commune_real_estate_brief`: Local French real-estate pricing and socio-economic brief.
-
-## Agent skills
-
-This repository ships 5 composable agent skills under `skills/`:
-
-- `skills/folio/SKILL.md`: General Folio MCP (5 tools) & direct Markdown usage across 28 national registries + GLEIF LEI.
-- `skills/folio-due-diligence/SKILL.md`: End-to-end KYB / KYC / M&A corporate due diligence playbook.
-- `skills/folio-b2b-screening/SKILL.md`: Multi-criteria French & European B2B target screening and side-by-side comparison.
-- `skills/folio-sanctions-pep/SKILL.md`: Single-name and portfolio sanctions, enforcement, ICIJ Offshore Leaks, and PEP compliance checks.
-- `skills/folio-french-real-estate/SKILL.md`: French municipal DVF pricing, Filosofi affordability, copropriété screening, and corporate land portfolios.
-
-## Direct Markdown & HTTP API
-
-Every company, real-estate, and benchmark page supports zero-auth Markdown via `Accept: text/markdown` or the `.md` suffix:
-
-```http
-GET https://folio.ordalie.com/company/FR/775670417
-Accept: text/markdown
+```sh
+curl -fsSL -H 'Accept: text/markdown' https://folio.ordalie.com/company/FR/424761419
 ```
 
-For programmatic exports and monitoring (with an `api-key` header):
-- `GET /v1/search` (`company`, `person`, `property`, `document`, plus `format=csv|xlsx` up to 1,000 rows)
-- `GET /v1/entity` (`format=csv|xlsx` for annual accounts) and `POST /v1/entity` (batch resolution 1–100)
-- `GET /v1/events` (`entities` or `watchlist_id`), `/v1/watchlists`, and `/v1/webhooks`
+Programmatic exports and monitoring use the [HTTP API](https://folio.ordalie.com/openapi.json) with an `api-key` header. The `/public/` routes are reserved for same-origin browsers.
 
-## Official registries & inspector
-
-- **Official MCP Registry**: [`com.ordalie.folio/folio`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.ordalie.folio) · `io.github.OrdalieTech/folio`
-- **Glama MCP Connector** (browse tools, quality score, and test online in [MCP Inspector](https://glama.ai/mcp/inspector)):
-
-[![Folio by Ordalie MCP connector](https://glama.ai/mcp/connectors/com.ordalie.folio/folio/badges/score.svg)](https://glama.ai/mcp/connectors/com.ordalie.folio/folio)
-
-## Coverage & legal
-
-- **28 national registries + global GLEIF LEI**: AU, BE, BR, CA, CH, CZ, DE, DK, EE, ES, FI, FR, GB, IE, IL, IT, JP, LT, LU, LV, NL, NO, PL, RO, SE, SG, SK, US, plus global GLEIF LEI (200+ countries) and 8 sanctions & cross-debarment regimes.
-- **Privacy Policy**: [folio.ordalie.com/privacy](https://folio.ordalie.com/privacy)
-- **Terms of Service**: [folio.ordalie.com/terms](https://folio.ordalie.com/terms)
-- **Documentation**: [folio.ordalie.com/agents](https://folio.ordalie.com/agents)
+[Agent guide](https://folio.ordalie.com/agents) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.OrdalieTech%2Ffolio/versions/latest) · [Domain entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.ordalie.folio%2Ffolio/versions/latest) · [Glama](https://glama.ai/mcp/connectors/com.ordalie.folio/folio) · [Privacy](https://folio.ordalie.com/privacy) · [Terms](https://folio.ordalie.com/terms)

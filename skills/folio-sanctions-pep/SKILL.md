@@ -1,22 +1,15 @@
 ---
 name: folio-sanctions-pep
-description: Run single-name or batch portfolio (up to 25 entities) sanctions, cross-debarment, enforcement, PEP, and offshore-leaks compliance checks on companies and individuals using Folio MCP.
+description: Review sanctions, PEP and debarment candidates with Folio. Check list publication dates and verify identity with the original publisher.
 ---
 
-# Folio Sanctions, Enforcement & PEP Compliance Screening
+# Public list review
 
-Use this workflow for AML/CFT, KYC/KYB, counterparty onboarding, portfolio triage, and reputational risk screening.
+Use Folio’s read-only `screen` tool for sanctions and debarments. Separate the identity of the subject from each candidate match.
 
-## Workflow
+1. For a name, supply `q` and `format="json"`. For 1–25 identified subjects, supply only `entities` and `format="json"`. Each reference has `country_code`, string `id` and `kind` set to `company` or `person`. Resolve ambiguous identities first. A French person key can group namesakes. For a name search, `has_more_results` only describes pagination. If `partial_match_limited_lists` is present, name the affected lists and try a more specific name. Their partial match totals may omit candidates even on the last page. Exact matches are checked separately.
+2. Inspect `screening.publication_state` and `screening.files`. If incomplete, name the affected files and last verification dates when available. If unknown, state that publication checks were unavailable. A checked edition describes Folio’s files only.
+3. For each candidate, verify the publisher, list type, reference, date and corroborating identifiers against the original entry. Keep a name-only hit unresolved. If the publisher is unavailable, state what needs verification. Keep sanctions and debarments separate. Report any insolvency, disqualification or regulator `alerts` separately from list matches.
+4. Report the subject, scope, limitations and evidence links. An empty result cannot establish clearance. Escalate unresolved candidates for human review before an adverse decision.
 
-1. **Multi-regime sanctions & PEP check**:
-   - Single name: call `screen(q=<name>)` to check 8 official sanctions & cross-debarment regimes (FR DG Trésor, EU, UN, US OFAC SDN, UK FCDO/OFSI, CH SECO, Canada SEMA, World Bank Cross-Debarment) plus official PEP lists.
-   - Portfolio / batch screening: call `screen(entities=[{"country_code": ..., "id": ...}, ...])` for 1–25 companies or individuals across countries in a single call to prioritize hits for review.
-2. **Entity & officer cross-check**: Resolve the company via `search(kind="company", ...)` + `get_entity(country_code, id)` to inspect regulatory enforcement alerts (EU ESMA sanctions, US SEC EDGAR / FDA recalls, AMF blacklist, ACPR, ADLC, DGCCRF, CNIL), active insolvencies, ICIJ Offshore Leaks cross-references, and PEP mentions.
-3. **Control-chain & network contagion check**: Call `get_graph(mode="control_chain", country_code, id, depth=2)` (and `mode="network"` when checking shared officers) to identify parent holdings, subsidiaries, beneficial owners, or key officers carrying sanctions or insolvency risk, then pass them to `screen(entities=[...])`.
-
-## Compliance Hygiene
-
-- Distinguish clearly between binding sanctions listings, cross-debarments, regulatory enforcement actions, active insolvencies, and informational public references (PEP / ICIJ).
-- Always verify candidate matches against the official publisher source; empty results cannot establish clearance.
-- Always include exact list names, listing dates, and official source links.
+Check for public office separately. On an identified dossier, use `get_entity` with `records=["notice"]` and inspect notices from `pep`. Verify candidates with the publisher. A name match alone cannot establish identity or misconduct. Publication checks in `screen` do not cover public office.

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.OrdalieTech/folio",
   "title": "Folio by Ordalie",
-  "description": "Free zero-auth MCP (5 tools): 80M+ companies in 28 registries + LEI, 8 sanctions, graphs & DVF.",
+  "description": "Search national registers and GLEIF LEI records, read filings and check sanctions and debarments.",
   "version": "1.2.0",
   "websiteUrl": "https://folio.ordalie.com",
   "repository": {
