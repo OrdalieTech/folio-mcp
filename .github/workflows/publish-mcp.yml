@@ -31,3 +31,28 @@ jobs:
 
       - name: Publish server to MCP Registry
         run: publisher publish
+
+  claude-plugin:
+    # The Claude directory reads the claude-plugin branch, which holds only the plugin.
+    # Its README is written for that branch and stays there.
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout the plugin branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: claude-plugin
+
+      - name: Copy the plugin files from the release
+        run: |
+          git fetch --depth 1 origin tag "$GITHUB_REF_NAME"
+          git rm -rq skills
+          git checkout "$GITHUB_REF_NAME" -- .claude-plugin/plugin.json .mcp.json LICENSE icon.svg skills
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Plugin files from $GITHUB_REF_NAME"
+          git push origin claude-plugin
