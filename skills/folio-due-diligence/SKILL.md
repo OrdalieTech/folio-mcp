@@ -1,6 +1,6 @@
 ---
 name: folio-due-diligence
-description: Research a supplier or acquisition target with Folio. Check identity, company filings, reported accounts and control links against available register evidence.
+description: Prepares a sourced due diligence or KYB file on a supplier, client or acquisition target. Covers identity, directors, annual accounts (bilans), filings, insolvency notices and ownership links. Use when the user asks to vet, verify or review a company, or to trace its shareholders or beneficial owners. Requires the Folio MCP server.
 ---
 
 # Corporate due diligence

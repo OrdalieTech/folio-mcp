@@ -1,6 +1,6 @@
 ---
 name: folio-french-real-estate
-description: Compare French commune sale prices and inspect published parcel or company property rights with Folio. Separate sales, ownership and copropriété management.
+description: Looks up sale prices (DVF), parcels, company property rights and copropriétés in France. Use when the user asks about prices per m² in a French town, sales of a parcel or property held by a company. Requires the Folio MCP server.
 ---
 
 # French property research

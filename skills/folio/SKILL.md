@@ -1,6 +1,6 @@
 ---
 name: folio
-description: Look up a company by name, SIREN, Companies House number, CIK or LEI. Use Folio to cite register evidence, inspect filings and flag missing information.
+description: Looks up a company in public registers and cites the source of each fact. Use when the user asks who a company is, whether it is active, who its directors (dirigeants) are or what it filed, or gives a SIREN, SIRET, VAT number, Companies House number, CIK or LEI. Requires the Folio MCP server.
 ---
 
 # Company lookup with Folio
