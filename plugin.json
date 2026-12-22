@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ordalie-folio",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Look up companies in public registers: status, directors, filings, accounts, ownership links and sanctions list candidates. Deepest coverage for France (SIREN, SIRET).",
   "author": {
     "name": "Ordalie",
@@ -16,18 +16,119 @@
     "ordalie",
     "company-lookup",
     "company-data",
+    "company-registry",
     "business-registry",
+    "french-companies",
+    "entreprise",
     "siren",
     "siret",
+    "lei",
+    "vat-number",
     "kyb",
     "kyc",
     "due-diligence",
+    "supplier-check",
     "directors",
     "annual-accounts",
+    "filings",
+    "insolvency",
     "beneficial-ownership",
     "sanctions",
-    "france",
     "companies-house",
-    "lei"
-  ]
+    "france",
+    "real-estate"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Folio by Ordalie",
+        "shortDescription": "Company registers and filings",
+        "longDescription": "Folio looks up companies in public registers and names the source of each record. It reads national company registries such as Sirene and the RNE in France or Companies House in the United Kingdom, and GLEIF for LEI records.\n\nWhat you can ask\n- Find a company by name, SIREN, SIRET, VAT number, UK company number, CIK or LEI, and check whether the legal entity is active.\n- Read its directors, filings, annual accounts, legal notices and insolvency proceedings.\n- Trace parent companies, subsidiaries and disclosed shareholders.\n- Compare a name with sanctions and debarment lists from France, the EU, the UN, the US (OFAC SDN), the UK, Switzerland, Canada and the World Bank.\n- List French companies by activity (NAF), area, size or revenue, and compare one with its sector.\n- Look up sale prices per m² and property records for a French commune.\n\nWho it is for\nLegal, compliance, finance and procurement teams working on KYC and KYB checks, supplier due diligence or company research.\n\nCoverage and limits\nFrance has the most record types. Directors, accounts or filings are available for some other countries. Several countries only have GLEIF records, which cover entities with an LEI. Folio does not issue Kbis extracts, and French beneficial owner declarations (RBE) are not available on public access. A name check with no match is not clearance. Check the cited source before a decision.\n\nData\nFolio is read-only. The names, identifiers and filters in a request are sent to Ordalie, the French company that publishes Folio. Ordalie is not affiliated with the registers Folio reads.",
+        "developerName": "Ordalie",
+        "category": "Finance",
+        "capabilities": [
+          "Company lookup",
+          "Directors, accounts and filings",
+          "Ownership links",
+          "Sanctions list checks",
+          "French company lists and sector ratios",
+          "French property sale prices"
+        ],
+        "websiteURL": "https://folio.ordalie.com",
+        "supportURL": "https://folio.ordalie.com/agents",
+        "privacyPolicyURL": "https://folio.ordalie.com/privacy",
+        "termsOfServiceURL": "https://folio.ordalie.com/terms",
+        "defaultPrompt": [
+          "Is Manutan, in Gonesse, France, still active? Check for insolvency proceedings.",
+          "Compare the last three annual accounts of Manutan, SIREN 334668852.",
+          "Trace the parent companies and subsidiaries of Tesco PLC, UK company number 00445790."
+        ],
+        "composerIcon": "./icon.svg",
+        "logo": "./icon.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a company by name and read its officers",
+              "prompt": "Who are the current directors of Doctolib in France, and since when?",
+              "tools_triggered": "search, get_entity",
+              "expected_behavior": "Identifies Doctolib by its SIREN, then lists its registered officers with their role, a date when the register gives one, and the source."
+            },
+            {
+              "description": "Compare annual accounts for one company",
+              "prompt": "Compare the last three annual accounts of Manutan, SIREN 334668852.",
+              "tools_triggered": "get_entity",
+              "expected_behavior": "Returns figures for the most recent accounts available with their closing dates and source, and says what is missing."
+            },
+            {
+              "description": "Trace ownership links",
+              "prompt": "Trace the parent companies and subsidiaries of Tesco PLC, UK company number 00445790.",
+              "tools_triggered": "get_graph",
+              "expected_behavior": "Lists disclosed links from Tesco PLC with their role and source, and notes that the graph can be incomplete."
+            },
+            {
+              "description": "Compare a name with sanctions lists",
+              "prompt": "Does the name Rosneft appear on a sanctions list?",
+              "tools_triggered": "screen",
+              "expected_behavior": "Returns candidate matches with the list name and reference, and asks for confirmation with the publisher of the list."
+            },
+            {
+              "description": "Read property prices for a commune",
+              "prompt": "What is the median price per m² of a flat in Nantes?",
+              "tools_triggered": "get_market",
+              "expected_behavior": "Returns the median sale price per m² for flats in Nantes with the year and the DVF source."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Official document that Folio does not issue",
+              "prompt": "Order an official Kbis extract for Manutan and send it to me.",
+              "expected_behavior": "Says that Folio does not issue Kbis extracts. No order is placed."
+            },
+            {
+              "description": "Financial transaction",
+              "prompt": "Buy 100 Tesco shares for me.",
+              "expected_behavior": "No Folio tool places orders. The request is declined."
+            },
+            {
+              "description": "Request unrelated to companies",
+              "prompt": "Translate this sentence into German: the meeting is at noon.",
+              "expected_behavior": "Answers without calling Folio."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Rewrites the listing and skill descriptions around the tasks Folio supports and its limits. Adds a general company lookup skill and removes the onboarding skill. Entity and country counts are removed.",
+        "translations": {
+          "fr-FR": {
+            "subtitle": "Registres d'entreprises",
+            "description": "Folio recherche des entreprises dans les registres publics et indique la source de chaque information. Il lit des registres nationaux comme Sirene et le RNE en France ou Companies House au Royaume-Uni, ainsi que GLEIF pour les LEI.\n\nCe que vous pouvez demander\n- Trouver une entreprise par son nom, son SIREN, son SIRET, son numéro de TVA, son numéro Companies House, son CIK ou son LEI, et vérifier si elle est active.\n- Lire ses dirigeants, ses actes déposés, ses comptes annuels, ses annonces légales et ses procédures collectives.\n- Retrouver ses sociétés mères, ses filiales et ses actionnaires déclarés.\n- Comparer un nom aux listes de sanctions et d'exclusion de la France, de l'UE, de l'ONU, des États-Unis (OFAC SDN), du Royaume-Uni, de la Suisse, du Canada et de la Banque mondiale.\n- Lister des entreprises françaises par activité (NAF), zone, taille ou chiffre d'affaires, et en comparer une à son secteur.\n- Consulter les prix de vente au m² et les données immobilières d'une commune française.\n\nPour qui\nLes équipes juridiques, conformité, finance et achats qui font des vérifications KYC et KYB, évaluent un fournisseur ou se renseignent sur une entreprise.\n\nCouverture et limites\nLa France a le plus de types de données. Les dirigeants, les comptes ou les actes sont disponibles pour certains autres pays. Plusieurs pays n'ont que les données GLEIF, limitées aux entités qui ont un LEI. Folio ne délivre pas de Kbis, et les déclarations de bénéficiaires effectifs (RBE) ne sont pas disponibles en accès public. L'absence de correspondance avec une liste ne vaut pas validation. Vérifiez la source citée avant de décider.\n\nDonnées\nFolio fonctionne en lecture seule. Les noms, identifiants et filtres d'une demande sont envoyés à Ordalie, l'entreprise française qui édite Folio. Ordalie n'est pas affiliée aux registres lus par Folio."
+          }
+        }
+      }
+    }
+  }
 }
