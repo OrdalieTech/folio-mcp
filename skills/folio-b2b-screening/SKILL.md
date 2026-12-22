@@ -1,6 +1,6 @@
 ---
 name: folio-b2b-screening
-description: Shortlist French suppliers, peers or acquisition targets using Folio company filters. Compare registered identities and disclosed accounts with source dates and coverage limits.
+description: Builds a list of French companies by activity (NAF code), area, size or revenue and compares them with their sector. Use when the user wants suppliers, prospects, competitors or acquisition targets in France. Requires the Folio MCP server.
 ---
 
 # Supplier and market research

@@ -1,0 +1,15 @@
+{
+  "name": "ordalie",
+  "description": "Agent plugins published by Ordalie",
+  "owner": {
+    "name": "Ordalie",
+    "email": "support@ordalie.com"
+  },
+  "plugins": [
+    {
+      "name": "ordalie-folio",
+      "source": "./",
+      "description": "Look up companies in public registers: status, directors, filings, accounts, ownership links and sanctions list candidates. Deepest coverage for France (SIREN, SIRET)."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: folio-sanctions-pep
-description: Review sanctions, PEP and debarment candidates with Folio. Check list publication dates and verify identity with the original publisher.
+description: Compares a person or company name with public sanctions, asset freeze and debarment lists and reviews public office (PEP) notices. Use for sanctions screening, KYC or onboarding checks, or when the user asks whether a name is on the OFAC, EU, UN or UK list. Requires the Folio MCP server.
 ---
 
 # Public list review

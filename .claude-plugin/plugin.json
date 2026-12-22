@@ -1,7 +1,7 @@
 {
   "name": "ordalie-folio",
-  "version": "1.2.0",
-  "description": "Search company registers and GLEIF by ID. Read filings, review relationships, check list matches and explore French real estate. Coverage varies by source.",
+  "version": "1.3.0",
+  "description": "Look up companies in public registers: status, directors, filings, accounts, ownership links and sanctions list candidates. Deepest coverage for France (SIREN, SIRET).",
   "author": {
     "name": "Ordalie",
     "email": "support@ordalie.com",
@@ -14,11 +14,20 @@
   "keywords": [
     "folio",
     "ordalie",
-    "kyc",
+    "company-lookup",
+    "company-data",
+    "business-registry",
+    "siren",
+    "siret",
     "kyb",
-    "companies",
-    "sanctions",
+    "kyc",
     "due-diligence",
-    "real-estate"
+    "directors",
+    "annual-accounts",
+    "beneficial-ownership",
+    "sanctions",
+    "france",
+    "companies-house",
+    "lei"
   ]
 }
