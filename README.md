@@ -17,7 +17,7 @@ https://folio.ordalie.com/mcp
 | Claude | [Folio in the Claude directory](https://claude.ai/directory/connectors/ordalie-folio) |
 | ChatGPT | [Folio in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14ffd47b448191aaff6ed52bbf6eaa) |
 | Claude Code | `claude mcp add --transport http folio https://folio.ordalie.com/mcp` |
-| Claude Code, with the skills | `/plugin install ordalie-folio --marketplace OrdalieTech/folio-mcp` |
+| Claude Code, with the skills | `/plugin install ordalie-folio@anthropic-plugin-directory` |
 | Codex CLI | `codex mcp add folio --url https://folio.ordalie.com/mcp` |
 | Gemini CLI | `gemini extensions install https://github.com/OrdalieTech/folio-mcp` |
 | Cursor, VS Code, Cline and others | [Setup guide](llms-install.md) |
