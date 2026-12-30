@@ -1,9 +1,11 @@
 ---
 name: folio-french-real-estate
-description: Looks up sale prices (DVF), parcels, company property rights and copropriétés in France. Use when the user asks about prices per m² in a French town, sales of a parcel or property held by a company. Requires the Folio MCP server.
+description: Looks up sale prices (DVF), parcels, company property rights and copropriétés in France. Use when the user asks Folio or Ordalie about prices per m² in a French town, sales of a parcel or property held by a company. Requires the Folio MCP server.
 ---
 
 # French property research
+
+Folio is a hosted service run by Ordalie, the author of this plugin. Lookups leave the computer: each tool call sends its arguments, such as names, register numbers and addresses, to `folio.ordalie.com`.
 
 Use the Folio MCP tool that matches the question.
 

@@ -1,9 +1,11 @@
 ---
 name: folio-sanctions-pep
-description: Compares a person or company name with public sanctions, asset freeze and debarment lists and reviews public office (PEP) notices. Use for sanctions screening, KYC or onboarding checks, or when the user asks whether a name is on the OFAC, EU, UN or UK list. Requires the Folio MCP server.
+description: Compares a person or company name with public sanctions, asset freeze and debarment lists and reviews public office (PEP) notices. Use when the user asks Folio or Ordalie for sanctions screening, KYC or onboarding checks, or whether a name is on the OFAC, EU, UN or UK list. Requires the Folio MCP server.
 ---
 
 # Public list review
+
+Folio is a hosted service run by Ordalie, the author of this plugin. Lookups leave the computer: each tool call sends its arguments, such as names, register numbers and addresses, to `folio.ordalie.com`.
 
 Use Folio’s read-only `screen` tool for sanctions and debarments. Separate the identity of the subject from each candidate match.
 
