@@ -1,9 +1,11 @@
 ---
 name: folio-b2b-screening
-description: Builds a list of French companies by activity (NAF code), area, size or revenue and compares them with their sector. Use when the user wants suppliers, prospects, competitors or acquisition targets in France. Requires the Folio MCP server.
+description: Builds a list of French companies by activity (NAF code), area, size or revenue and compares them with their sector. Use when the user asks Folio or Ordalie for suppliers, prospects, competitors or acquisition targets in France. Requires the Folio MCP server.
 ---
 
 # Supplier and market research
+
+Folio is a hosted service run by Ordalie, the author of this plugin. Lookups leave the computer: each tool call sends its arguments, such as names, register numbers and addresses, to `folio.ordalie.com`.
 
 Start from the user’s geography, sector and financial criteria. Use Folio's `search` tool. For example, these arguments find French company candidates by activity and minimum reported turnover in euros.
 

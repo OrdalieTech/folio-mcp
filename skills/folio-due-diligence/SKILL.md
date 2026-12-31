@@ -1,9 +1,11 @@
 ---
 name: folio-due-diligence
-description: Prepares a sourced due diligence or KYB file on a supplier, client or acquisition target. Covers identity, directors, annual accounts (bilans), filings, insolvency notices and ownership links. Use when the user asks to vet, verify or review a company, or to trace its shareholders or beneficial owners. Requires the Folio MCP server.
+description: Prepares a sourced due diligence or KYB file on a supplier, client or acquisition target. Covers identity, directors, annual accounts (bilans), filings, insolvency notices and ownership links. Use when the user asks Folio or Ordalie to vet, verify or review a company, or to trace its shareholders or beneficial owners. Requires the Folio MCP server.
 ---
 
 # Corporate due diligence
+
+Folio is a hosted service run by Ordalie, the author of this plugin. Lookups leave the computer: each tool call sends its arguments, such as names, register numbers and addresses, to `folio.ordalie.com`.
 
 Use the read-only Folio MCP tools for the question asked. Identify the company before researching related people or entities.
 
